@@ -1,0 +1,200 @@
+[
+  {
+    "platform": "cf",
+    "id": 2291,
+    "name": "ICPC 2026 Online Challenge 2 powered by Huawei",
+    "start": 1796727600,
+    "end": 1797937200,
+    "type": "cf-other",
+    "link": "https://codeforces.com/contest/2291"
+  },
+  {
+    "platform": "luogu",
+    "id": 294730,
+    "name": "【LGR-319-Div.2】洛谷 12 月月赛 III & CZOI Round 9",
+    "start": 1797746400,
+    "end": 1797760800,
+    "type": "luogu-月赛",
+    "link": "https://www.luogu.com.cn/contest/294730"
+  },
+  {
+    "platform": "cf",
+    "id": 2299,
+    "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
+    "start": 1797757500,
+    "end": 1797775500,
+    "type": "cf-other",
+    "link": "https://codeforces.com/contest/2299"
+  },
+  {
+    "platform": "luogu",
+    "id": 379520,
+    "name": "【LGR-327-Div.4】洛谷入门赛 #55",
+    "start": 1797764400,
+    "end": 1797771600,
+    "type": "luogu-入门",
+    "link": "https://www.luogu.com.cn/contest/379520"
+  },
+  {
+    "platform": "cf",
+    "id": 2302,
+    "name": "Codeforces Round 1142 (Div. 1)",
+    "start": 1797950100,
+    "end": 1797960900,
+    "type": "cf-div1",
+    "link": "https://codeforces.com/contest/2302"
+  },
+  {
+    "platform": "cf",
+    "id": 2303,
+    "name": "Codeforces Round 1142 (Div. 2)",
+    "start": 1797950100,
+    "end": 1797960900,
+    "type": "cf-div2",
+    "link": "https://codeforces.com/contest/2303"
+  },
+  {
+    "platform": "cf",
+    "id": 2304,
+    "name": "Codeforces Round 1142 (Div. 3)",
+    "start": 1797950100,
+    "end": 1797960900,
+    "type": "cf-other",
+    "link": "https://codeforces.com/contest/2304"
+  },
+  {
+    "platform": "luogu",
+    "id": 376318,
+    "name": "【咕值赛】想获得红名作为圣诞礼物吗？",
+    "start": 1798092000,
+    "end": 1798106400,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/376318"
+  },
+  {
+    "platform": "cf",
+    "id": 2305,
+    "name": "Codeforces Round 1143 (Div. 3)",
+    "start": 1798122900,
+    "end": 1798131900,
+    "type": "cf-other",
+    "link": "https://codeforces.com/contest/2305"
+  },
+  {
+    "platform": "luogu",
+    "id": 377095,
+    "name": "Aboi Round 4 / 1225 欢乐赛！",
+    "start": 1798189200,
+    "end": 1798351200,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/377095"
+  },
+  {
+    "platform": "luogu",
+    "id": 344674,
+    "name": "「MROI」Round 2",
+    "start": 1798264800,
+    "end": 1798279200,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/344674"
+  },
+  {
+    "platform": "cf",
+    "id": 2300,
+    "name": "Codeforces Round 1144 (Div. 2)",
+    "start": 1798295700,
+    "end": 1798302900,
+    "type": "cf-div2",
+    "link": "https://codeforces.com/contest/2300"
+  },
+  {
+    "platform": "luogu",
+    "id": 380424,
+    "name": "【LGR-324-Div.2】洛谷 12 月月赛 & AOI Round 1",
+    "start": 1798351200,
+    "end": 1798365600,
+    "type": "luogu-月赛",
+    "link": "https://www.luogu.com.cn/contest/380424"
+  },
+  {
+    "platform": "luogu",
+    "id": 150897,
+    "name": "【LGR-324-Div.1】洛谷 12 月月赛 & AOI Round 1",
+    "start": 1798351200,
+    "end": 1798365600,
+    "type": "luogu-月赛",
+    "link": "https://www.luogu.com.cn/contest/150897"
+  },
+  {
+    "platform": "cf",
+    "id": 2301,
+    "name": "Good Bye 2026",
+    "start": 1798554900,
+    "end": 1798565700,
+    "type": "cf-other",
+    "link": "https://codeforces.com/contest/2301"
+  },
+  {
+    "platform": "luogu",
+    "id": 363450,
+    "name": "Math×Girl³ Goodbye 2026!",
+    "start": 1798689600,
+    "end": 1799157600,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/363450"
+  },
+  {
+    "platform": "luogu",
+    "id": 358657,
+    "name": "ケロシ生誕祭 2027",
+    "start": 1798761600,
+    "end": 1799064000,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/358657"
+  },
+  {
+    "platform": "cf",
+    "id": 2306,
+    "name": "Hello 2027",
+    "start": 1799159700,
+    "end": 1799170500,
+    "type": "cf-other",
+    "link": "https://codeforces.com/contest/2306"
+  },
+  {
+    "platform": "cf",
+    "id": 2307,
+    "name": "Codeforces Round (Div. 2)",
+    "start": 1799332500,
+    "end": 1799339700,
+    "type": "cf-div2",
+    "link": "https://codeforces.com/contest/2307"
+  },
+  {
+    "platform": "luogu",
+    "id": 380132,
+    "name": "【LGR-325-Div.2】洛谷 1 月月赛 II &「LAOI」Round 7",
+    "start": 1799474400,
+    "end": 1799488800,
+    "type": "luogu-月赛",
+    "link": "https://www.luogu.com.cn/contest/380132"
+  },
+  {
+    "platform": "luogu",
+    "id": 242442,
+    "name": "【LGR-325-Div.1】洛谷 1 月月赛 II &「LAOI」Round 7",
+    "start": 1799474400,
+    "end": 1799488800,
+    "type": "luogu-月赛",
+    "link": "https://www.luogu.com.cn/contest/242442"
+  },
+  {
+    "platform": "luogu",
+    "id": 336953,
+    "name": "『Cyrene OI』Round 1",
+    "start": 1800165600,
+    "end": 1800181800,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/336953"
+  }
+]

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OI 比赛日历</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h1 { margin-bottom: 0.5rem; }
+    .toolbar { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; padding: 0.8rem 1rem; background: #f7f7f9; border-radius: 8px; }
+    .filters label { display: inline-flex; align-items: center; gap: 4px; margin-right: 1rem; cursor: pointer; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+    .btn:hover { background: #1d4ed8; }
+    .contest { border: 1px solid #e2e2e2; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 0.8rem; transition: border-color .15s; }
+    .contest h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .contest a { color: #1d4ed8; text-decoration: none; }
+    .contest a:hover { text-decoration: underline; }
+    .meta { color: #666; font-size: 0.85rem; }
+    .conflict { border-color: #e53935; background: #fff5f5; }
+    .conflict-tag { color: #d32f2f; font-weight: 500; margin-left: 6px; }
+    .empty { color: #888; padding: 2rem 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>OI 比赛日历</h1>
+  <div class="toolbar">
+    <div class="filters">
+      <label><input type="checkbox" value="luogu" checked> 洛谷</label>
+      <label><input type="checkbox" value="cf" checked> Codeforces</label>
+    </div>
+    <button class="btn" id="btn-ics">订阅到日历 (.ics)</button>
+  </div>
+  <div id="list"></div>
+
+  <script>
+    let all = [];
+    const list = document.getElementById('list');
+    const boxes = document.querySelectorAll('input[type=checkbox]');
+
+    function getFiltered() {
+      const active = [...boxes].filter(b => b.checked).map(b => b.value);
+      return all.filter(c => active.includes(c.platform));
+    }
+
+    function render() {
+      const filtered = getFiltered();
+      list.innerHTML = '';
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty">没有符合筛选条件的比赛</div>';
+        return;
+      }
+      for (let i = 0; i < filtered.length; i++) {
+        const c = filtered[i];
+        const div = document.createElement('div');
+        div.className = 'contest';
+        const start = new Date(c.start * 1000).toLocaleString('zh-CN');
+
+        // 跨平台且开始时间相差 <= 4 小时才算冲突
+        let conflict = false;
+        for (let j = 0; j < filtered.length; j++) {
+          if (i === j) continue;
+          const o = filtered[j];
+          const startDiff = Math.abs(o.start - c.start);
+          if (o.platform !== c.platform && startDiff <= 4 * 3600) {
+            conflict = true;
+            break;
+          }
+        }
+        if (conflict) div.classList.add('conflict');
+
+        div.innerHTML = `<h3><a href="${c.link}" target="_blank">${c.name}</a>${conflict ? '<span class="conflict-tag">· 时间冲突</span>' : ''}</h3>
+          <div class="meta">${c.platform} · ${c.type} · ${start}</div>`;
+        list.appendChild(div);
+      }
+    }
+
+    function formatICSDate(ts) {
+      return new Date(ts * 1000).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    }
+
+    function generateICS(contests) {
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//OI Calendar//CN',
+        'CALSCALE:GREGORIAN'
+      ];
+      for (const c of contests) {
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${c.platform}-${c.id}@oi-calendar`);
+        lines.push(`DTSTAMP:${formatICSDate(Math.floor(Date.now() / 1000))}`);
+        lines.push(`DTSTART:${formatICSDate(c.start)}`);
+        lines.push(`DTEND:${formatICSDate(c.end)}`);
+        lines.push(`SUMMARY:${c.name.replace(/,/g, '\\,')}`);
+        lines.push(`DESCRIPTION:${c.platform} · ${c.type} · ${c.link}`);
+        lines.push(`URL:${c.link}`);
+        lines.push('END:VEVENT');
+      }
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    document.getElementById('btn-ics').addEventListener('click', () => {
+      const filtered = getFiltered();
+      const ics = generateICS(filtered);
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'oi-contests.ics';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    fetch('contests.json').then(r => r.json()).then(data => {
+      all = data;
+      render();
+    });
+
+    boxes.forEach(b => b.addEventListener('change', render));
+  </script>
+</body>
+</html>
