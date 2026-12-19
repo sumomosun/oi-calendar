@@ -1,7 +1,9 @@
 import json
+import re
 import time
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
+from urllib.parse import urljoin
 
 def fetch_luogu():
     url = "https://www.luogu.com.cn/contest/list?_contentOnly=1"
@@ -14,7 +16,7 @@ def fetch_luogu():
     try:
         r = requests.get(url, headers=headers, timeout=10)
         if r.status_code != 200:
-            print("luogu status error:", r.status_code, r.text[:200])
+            print("luogu status error:", r.status_code)
             return []
         data = r.json()
         result = data.get("data", {}).get("contests", {}).get("result", [])
@@ -82,12 +84,113 @@ def fetch_cf():
         return []
 
 def fetch_atcoder():
-    # 先预留，如果以后加 AtCoder 再补这里
-    return []
+    url = "https://atcoder.jp/contests/"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    }
+    try:
+        r = requests.get(url, headers=headers, timeout=10)
+        if r.status_code != 200:
+            print("atcoder status error:", r.status_code)
+            return []
+        html = r.text
+        m = re.search(r'id="contest-table-upcoming".*?</tbody>', html, re.S)
+        if not m:
+            print("atcoder upcoming table not found")
+            return []
+        block = m.group(0)
+
+        rows = re.findall(r'<tr>(.*?)</tr>', block, re.S)
+        out = []
+        now = time.time()
+        for row in rows:
+            tm = re.search(r'<time[^>]*>(.*?)</time>', row, re.S)
+            am = re.search(r'<a[^>]*href="(/contests/[^"]+)"[^>]*>(.*?)</a>', row, re.S)
+            tds = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)
+            if not tm or not am:
+                continue
+            time_str = re.sub(r'<[^>]+>', '', tm.group(1)).strip()
+            href = am.group(1)
+            name = re.sub(r'<[^>]+>', '', am.group(2)).strip()
+
+            start = None
+            for fmt in ("%Y-%m-%d %H:%M:%S%z", "%Y-%m-%d %H:%M%z"):
+                try:
+                    dt = datetime.strptime(time_str, fmt)
+                    start = int(dt.timestamp())
+                    break
+                except ValueError:
+                    continue
+            if start is None:
+                continue
+
+            duration = 0
+            if len(tds) >= 3:
+                dur_str = re.sub(r'<[^>]+>', '', tds[2]).strip()
+                dm = re.search(r'(\d+):(\d+)', dur_str)
+                if dm:
+                    duration = int(dm.group(1)) * 3600 + int(dm.group(2)) * 60
+            end = start + duration if duration else start + 2 * 3600
+            if end < now:
+                continue
+
+            if "ABC" in name or "Beginner" in name:
+                ctype = "atcoder-abc"
+            elif "ARC" in name or "Regular" in name:
+                ctype = "atcoder-arc"
+            elif "AGC" in name or "Grand" in name:
+                ctype = "atcoder-agc"
+            elif "AHC" in name or "Heuristic" in name:
+                ctype = "atcoder-ahc"
+            else:
+                ctype = "atcoder-other"
+
+            out.append({
+                "platform": "atcoder",
+                "id": href.split("/")[-1],
+                "name": name,
+                "start": start,
+                "end": end,
+                "type": ctype,
+                "link": urljoin(url, href),
+            })
+        return out
+    except Exception as e:
+        print("atcoder error", e)
+        return []
+
+def format_ics_date(ts):
+    return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+def generate_ics(contests):
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//OI Calendar//CN",
+        "CALSCALE:GREGORIAN",
+    ]
+    now_ts = int(time.time())
+    for c in contests:
+        safe_name = c["name"].replace(",", "\\,")
+        lines.extend([
+            "BEGIN:VEVENT",
+            f"UID:{c['platform']}-{c['id']}@oi-calendar",
+            f"DTSTAMP:{format_ics_date(now_ts)}",
+            f"DTSTART:{format_ics_date(c['start'])}",
+            f"DTEND:{format_ics_date(c['end'])}",
+            f"SUMMARY:{safe_name}",
+            f"DESCRIPTION:{c['platform']} · {c['type']} · {c['link']}",
+            f"URL:{c['link']}",
+            "END:VEVENT",
+        ])
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines)
 
 if __name__ == "__main__":
     contests = fetch_luogu() + fetch_cf() + fetch_atcoder()
     contests.sort(key=lambda x: x["start"])
     with open("contests.json", "w", encoding="utf-8") as f:
         json.dump(contests, f, ensure_ascii=False, indent=2)
+    with open("oi.ics", "w", encoding="utf-8") as f:
+        f.write(generate_ics(contests))
     print(f"fetched {len(contests)} contests")

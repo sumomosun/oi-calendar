@@ -7,10 +7,12 @@
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
     h1 { margin-bottom: 0.5rem; }
-    .toolbar { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; padding: 0.8rem 1rem; background: #f7f7f9; border-radius: 8px; }
+    .toolbar { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; padding: 0.8rem 1rem; background: #f7f7f9; border-radius: 8px; }
     .filters label { display: inline-flex; align-items: center; gap: 4px; margin-right: 1rem; cursor: pointer; }
-    .btn { background: #2563eb; color: #fff; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; text-decoration: none; }
     .btn:hover { background: #1d4ed8; }
+    .btn-outline { background: #fff; color: #2563eb; border: 1px solid #2563eb; }
+    .btn-outline:hover { background: #eff6ff; }
     .contest { border: 1px solid #e2e2e2; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 0.8rem; transition: border-color .15s; }
     .contest h3 { margin: 0 0 0.35rem; font-size: 1rem; }
     .contest a { color: #1d4ed8; text-decoration: none; }
@@ -27,8 +29,10 @@
     <div class="filters">
       <label><input type="checkbox" value="luogu" checked> 洛谷</label>
       <label><input type="checkbox" value="cf" checked> Codeforces</label>
+      <label><input type="checkbox" value="atcoder" checked> AtCoder</label>
     </div>
-    <button class="btn" id="btn-ics">订阅到日历 (.ics)</button>
+    <button class="btn" id="btn-ics">下载当前筛选 (.ics)</button>
+    <a class="btn btn-outline" href="oi.ics" target="_blank">固定订阅链接 (/oi.ics)</a>
   </div>
   <div id="list"></div>
 
@@ -55,7 +59,7 @@
         div.className = 'contest';
         const start = new Date(c.start * 1000).toLocaleString('zh-CN');
 
-        // 跨平台且开始时间相差 <= 4 小时才算冲突
+        // 跨平台且开始时间相差 <= 4 小时算冲突
         let conflict = false;
         for (let j = 0; j < filtered.length; j++) {
           if (i === j) continue;
