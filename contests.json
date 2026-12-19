@@ -75,8 +75,8 @@
     "platform": "luogu",
     "id": 376318,
     "name": "【咕值赛】想获得红名作为圣诞礼物吗？",
-    "start": 1798092000,
-    "end": 1798106400,
+    "start": 1798095600,
+    "end": 1798113600,
     "type": "luogu-其他",
     "link": "https://www.luogu.com.cn/contest/376318"
   },
@@ -137,7 +137,7 @@
   {
     "platform": "luogu",
     "id": 380424,
-    "name": "【LGR-324-Div.2】洛谷 12 月月赛 & AOI Round 1",
+    "name": "【LGR-324-Div.2】洛谷 12 月月赛 IV & AOI Round 1",
     "start": 1798351200,
     "end": 1798365600,
     "type": "luogu-月赛",
@@ -146,7 +146,7 @@
   {
     "platform": "luogu",
     "id": 150897,
-    "name": "【LGR-324-Div.1】洛谷 12 月月赛 & AOI Round 1",
+    "name": "【LGR-324-Div.1】洛谷 12 月月赛 IV & AOI Round 1",
     "start": 1798351200,
     "end": 1798365600,
     "type": "luogu-月赛",
@@ -189,6 +189,24 @@
     "link": "https://www.luogu.com.cn/contest/358657"
   },
   {
+    "platform": "luogu",
+    "id": 381039,
+    "name": "【LGR-322-Div.2】洛谷 1 月月赛 I & WAOI R14",
+    "start": 1798869600,
+    "end": 1798884000,
+    "type": "luogu-月赛",
+    "link": "https://www.luogu.com.cn/contest/381039"
+  },
+  {
+    "platform": "luogu",
+    "id": 319868,
+    "name": "【LGR-322-Div.1】洛谷 1 月月赛 I & WAOI R14",
+    "start": 1798869600,
+    "end": 1798887600,
+    "type": "luogu-月赛",
+    "link": "https://www.luogu.com.cn/contest/319868"
+  },
+  {
     "platform": "atcoder",
     "id": "abc491",
     "name": "AtCoder Beginner Contest 491 (Promotion of Engineer Guild Fes)",
@@ -229,7 +247,7 @@
     "id": 242442,
     "name": "【LGR-325-Div.1】洛谷 1 月月赛 II &「LAOI」Round 7",
     "start": 1799474400,
-    "end": 1799488800,
+    "end": 1799492400,
     "type": "luogu-月赛",
     "link": "https://www.luogu.com.cn/contest/242442"
   },
