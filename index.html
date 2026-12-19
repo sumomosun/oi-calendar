@@ -7,12 +7,15 @@
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
     h1 { margin-bottom: 0.5rem; }
-    .toolbar { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; padding: 0.8rem 1rem; background: #f7f7f9; border-radius: 8px; }
-    .filters label { display: inline-flex; align-items: center; gap: 4px; margin-right: 1rem; cursor: pointer; }
-    .btn { background: #2563eb; color: #fff; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; text-decoration: none; }
+    .toolbar { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; padding: 0.8rem 1rem; background: #f7f7f9; border-radius: 8px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-right: auto; }
+    .filters label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; line-height: 1.2; }
     .btn:hover { background: #1d4ed8; }
     .btn-outline { background: #fff; color: #2563eb; border: 1px solid #2563eb; }
     .btn-outline:hover { background: #eff6ff; }
+    .btn-star { background: #24292f; color: #fff; }
+    .btn-star:hover { background: #000; }
     .contest { border: 1px solid #e2e2e2; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 0.8rem; transition: border-color .15s; }
     .contest h3 { margin: 0 0 0.35rem; font-size: 1rem; }
     .contest a { color: #1d4ed8; text-decoration: none; }
@@ -21,6 +24,7 @@
     .conflict { border-color: #e53935; background: #fff5f5; }
     .conflict-tag { color: #d32f2f; font-weight: 500; margin-left: 6px; }
     .empty { color: #888; padding: 2rem 0; text-align: center; }
+    .footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; color: #888; font-size: 0.85rem; text-align: center; }
   </style>
 </head>
 <body>
@@ -33,8 +37,13 @@
     </div>
     <button class="btn" id="btn-ics">下载当前筛选 (.ics)</button>
     <a class="btn btn-outline" href="oi.ics" target="_blank">固定订阅链接 (/oi.ics)</a>
+    <a class="btn btn-star" href="https://github.com/sumomosun/oi-calendar" target="_blank" rel="noopener">⭐ 给作者加个 Star</a>
   </div>
   <div id="list"></div>
+
+  <div class="footer">
+    开源仓库：<a href="https://github.com/sumomosun/oi-calendar" target="_blank" rel="noopener">sumomosun/oi-calendar</a> · 觉得好用可以点个 Star
+  </div>
 
   <script>
     let all = [];
@@ -59,7 +68,6 @@
         div.className = 'contest';
         const start = new Date(c.start * 1000).toLocaleString('zh-CN');
 
-        // 跨平台且开始时间相差 <= 4 小时算冲突
         let conflict = false;
         for (let j = 0; j < filtered.length; j++) {
           if (i === j) continue;
