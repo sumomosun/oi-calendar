@@ -9,15 +9,6 @@
     "link": "https://codeforces.com/contest/2291"
   },
   {
-    "platform": "luogu",
-    "id": 294730,
-    "name": "【LGR-319-Div.2】洛谷 12 月月赛 III & CZOI Round 9",
-    "start": 1797746400,
-    "end": 1797760800,
-    "type": "luogu-月赛",
-    "link": "https://www.luogu.com.cn/contest/294730"
-  },
-  {
     "platform": "cf",
     "id": 2299,
     "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
@@ -25,24 +16,6 @@
     "end": 1797775500,
     "type": "cf-other",
     "link": "https://codeforces.com/contest/2299"
-  },
-  {
-    "platform": "luogu",
-    "id": 379520,
-    "name": "【LGR-327-Div.4】洛谷入门赛 #55",
-    "start": 1797764400,
-    "end": 1797771600,
-    "type": "luogu-入门",
-    "link": "https://www.luogu.com.cn/contest/379520"
-  },
-  {
-    "platform": "atcoder",
-    "id": "abc489",
-    "name": "UNIQUE VISION Programming Contest 2026 (ChristmasAtCoder Beginner Contest 489)",
-    "start": 1797768000,
-    "end": 1797774000,
-    "type": "atcoder-abc",
-    "link": "https://atcoder.jp/contests/abc489"
   },
   {
     "platform": "cf",
