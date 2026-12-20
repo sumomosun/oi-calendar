@@ -75,8 +75,8 @@
     "platform": "luogu",
     "id": 376318,
     "name": "【咕值赛】想获得红名作为圣诞礼物吗？",
-    "start": 1798095600,
-    "end": 1798113600,
+    "start": 1798106400,
+    "end": 1798128000,
     "type": "luogu-其他",
     "link": "https://www.luogu.com.cn/contest/376318"
   },
@@ -187,6 +187,15 @@
     "end": 1799064000,
     "type": "luogu-其他",
     "link": "https://www.luogu.com.cn/contest/358657"
+  },
+  {
+    "platform": "luogu",
+    "id": 376386,
+    "name": "「DBOI」Round 9：Happy 18th Birthday, Shunpower!",
+    "start": 1798799400,
+    "end": 1798808400,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/376386"
   },
   {
     "platform": "luogu",
