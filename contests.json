@@ -145,6 +145,15 @@
   },
   {
     "platform": "luogu",
+    "id": 296481,
+    "name": "【LGR-328-Div.1+2】洛谷 12 月月赛 V & FAOI Round 17：2026-2027 跨年赛",
+    "start": 1798716600,
+    "end": 1798734600,
+    "type": "luogu-月赛",
+    "link": "https://www.luogu.com.cn/contest/296481"
+  },
+  {
+    "platform": "luogu",
     "id": 358657,
     "name": "ケロシ生誕祭 2027",
     "start": 1798761600,
@@ -268,24 +277,6 @@
     "end": 1800802800,
     "type": "atcoder-agc",
     "link": "https://atcoder.jp/contests/agc083"
-  },
-  {
-    "platform": "luogu",
-    "id": 377257,
-    "name": "「LAOI」联合神选 2027 Day 1 & Round 25",
-    "start": 1802478600,
-    "end": 1802496600,
-    "type": "luogu-其他",
-    "link": "https://www.luogu.com.cn/contest/377257"
-  },
-  {
-    "platform": "luogu",
-    "id": 377345,
-    "name": "「LAOI」联合神选 2027 Day 2 & Round 25",
-    "start": 1802565000,
-    "end": 1802583000,
-    "type": "luogu-其他",
-    "link": "https://www.luogu.com.cn/contest/377345"
   },
   {
     "platform": "atcoder",
