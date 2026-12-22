@@ -198,6 +198,15 @@
     "link": "https://atcoder.jp/contests/abc491"
   },
   {
+    "platform": "luogu",
+    "id": 380213,
+    "name": "『ANIME』Round 3",
+    "start": 1798934400,
+    "end": 1798952400,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/380213"
+  },
+  {
     "platform": "cf",
     "id": 2306,
     "name": "Hello 2027",
