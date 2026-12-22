@@ -147,7 +147,7 @@
     "platform": "luogu",
     "id": 296481,
     "name": "【LGR-328-Div.1+2】洛谷 12 月月赛 V & FAOI Round 17：2026-2027 跨年赛",
-    "start": 1798716600,
+    "start": 1798714800,
     "end": 1798734600,
     "type": "luogu-月赛",
     "link": "https://www.luogu.com.cn/contest/296481"
@@ -202,9 +202,18 @@
     "id": 380213,
     "name": "『ANIME』Round 3",
     "start": 1798934400,
-    "end": 1798952400,
+    "end": 1798948800,
     "type": "luogu-其他",
     "link": "https://www.luogu.com.cn/contest/380213"
+  },
+  {
+    "platform": "luogu",
+    "id": 379130,
+    "name": "中国矿业大学(北京)第十一届程序设计公开赛重现赛",
+    "start": 1798952400,
+    "end": 1798966800,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/379130"
   },
   {
     "platform": "cf",
@@ -250,6 +259,15 @@
     "end": 1799502000,
     "type": "atcoder-abc",
     "link": "https://atcoder.jp/contests/abc492"
+  },
+  {
+    "platform": "luogu",
+    "id": 368685,
+    "name": "TBOI Round 4 & SHITPC 2026",
+    "start": 1799539200,
+    "end": 1799557200,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/368685"
   },
   {
     "platform": "atcoder",
