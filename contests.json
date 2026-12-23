@@ -1,5 +1,14 @@
 [
   {
+    "platform": "acgo",
+    "id": 26486,
+    "name": "ACGO欢乐赛#89",
+    "start": 1798084800,
+    "end": 1798380000,
+    "type": "acgo-欢乐赛",
+    "link": "https://www.acgo.cn/contest/26486"
+  },
+  {
     "platform": "luogu",
     "id": 376318,
     "name": "【咕值赛】想获得红名作为圣诞礼物吗？",
@@ -243,6 +252,15 @@
     "link": "https://atcoder.jp/contests/arc235"
   },
   {
+    "platform": "atcoder",
+    "id": "aalc002",
+    "name": "AAL Contest 002: Interactive 24",
+    "start": 1799640000,
+    "end": 1799661600,
+    "type": "atcoder-other",
+    "link": "https://atcoder.jp/contests/aalc002"
+  },
+  {
     "platform": "luogu",
     "id": 336953,
     "name": "『Cyrene OI』Round 1",
@@ -268,6 +286,15 @@
     "end": 1800802800,
     "type": "atcoder-agc",
     "link": "https://atcoder.jp/contests/agc083"
+  },
+  {
+    "platform": "luogu",
+    "id": 354312,
+    "name": "【LGR-329-Div.3】洛谷基础赛 #44 & lnOI Round 2",
+    "start": 1801375200,
+    "end": 1801387800,
+    "type": "luogu-基础",
+    "link": "https://www.luogu.com.cn/contest/354312"
   },
   {
     "platform": "atcoder",

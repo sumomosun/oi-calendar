@@ -159,6 +159,103 @@ def fetch_atcoder():
         print("atcoder error", e)
         return []
 
+def fetch_acgo():
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Referer": "https://www.acgo.cn/contest",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    out = []
+    now = time.time()
+
+    try:
+        r1 = requests.get("https://gateway.acgo.cn/acgoMatch/v1/apply/matchStart", headers={
+            "User-Agent": headers["User-Agent"],
+            "Referer": "https://www.acgo.cn/",
+            "Accept": "application/json, text/plain, */*",
+        }, timeout=15)
+        if r1.status_code == 200:
+            js = r1.json()
+            for c in (js.get("data") or []):
+                start = c.get("startTime")
+                end = c.get("endTime")
+                if not start or not end or end < now:
+                    continue
+                name = c.get("title") or c.get("matchName") or ""
+                mid = c.get("matchId") or c.get("id")
+                out.append(build_acgo_item(mid, name, start, end))
+    except Exception as e:
+        print("acgo matchStart error", e)
+
+    if out:
+        return out
+
+    try:
+        r2 = requests.get("https://www.acgo.cn/contest", headers=headers, timeout=15)
+        if r2.status_code != 200:
+            print("acgo html status error:", r2.status_code)
+            return []
+        html = r2.text
+
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+        if m:
+            try:
+                data = json.loads(m.group(1))
+                lst = data.get("props", {}).get("pageProps", {}).get("listData", {}).get("list", [])
+                for c in lst:
+                    start = c.get("startTime")
+                    end = c.get("endTime")
+                    if not start or not end or end < now:
+                        continue
+                    name = c.get("title", "")
+                    mid = c.get("matchId")
+                    out.append(build_acgo_item(mid, name, start, end))
+            except Exception as e:
+                print("acgo next_data parse error", e)
+
+        if not out:
+            blocks = re.findall(r'(ACGO[^<>"]{1,40}赛#?\d+|ACGO[^<>"]{1,40}赛)', html)
+            times = re.findall(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*~\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', html)
+            for idx, name in enumerate(blocks):
+                if idx >= len(times):
+                    break
+                t_start, t_end = times[idx]
+                try:
+                    dt1 = datetime.strptime(t_start, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+                    dt2 = datetime.strptime(t_end, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+                    start = int(dt1.timestamp()) - 8 * 3600
+                    end = int(dt2.timestamp()) - 8 * 3600
+                except Exception:
+                    continue
+                if end < now:
+                    continue
+                out.append(build_acgo_item(abs(hash(name)) % 1000000, name, start, end))
+        return out
+    except Exception as e:
+        print("acgo html error", e)
+        return out
+
+def build_acgo_item(mid, name, start, end):
+    if "欢乐赛" in name:
+        ctype = "acgo-欢乐赛"
+    elif "挑战赛" in name:
+        ctype = "acgo-挑战赛"
+    elif "巅峰赛" in name:
+        ctype = "acgo-巅峰赛"
+    elif "嘻哈赛" in name:
+        ctype = "acgo-嘻哈赛"
+    else:
+        ctype = "acgo-其他"
+    return {
+        "platform": "acgo",
+        "id": mid,
+        "name": name,
+        "start": start,
+        "end": end,
+        "type": ctype,
+        "link": f"https://www.acgo.cn/contest/{mid}"
+    }
+
 def format_ics_date(ts):
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
@@ -187,7 +284,7 @@ def generate_ics(contests):
     return "\r\n".join(lines)
 
 if __name__ == "__main__":
-    contests = fetch_luogu() + fetch_cf() + fetch_atcoder()
+    contests = fetch_luogu() + fetch_cf() + fetch_atcoder() + fetch_acgo()
     contests.sort(key=lambda x: x["start"])
     with open("contests.json", "w", encoding="utf-8") as f:
         json.dump(contests, f, ensure_ascii=False, indent=2)
