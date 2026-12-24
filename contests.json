@@ -126,6 +126,15 @@
     "link": "https://www.luogu.com.cn/contest/363450"
   },
   {
+    "platform": "acgo",
+    "id": 26498,
+    "name": "Hello 2027!!",
+    "start": 1798689600,
+    "end": 1798984800,
+    "type": "acgo-其他",
+    "link": "https://www.acgo.cn/contest/26498"
+  },
+  {
     "platform": "luogu",
     "id": 296481,
     "name": "【LGR-328-Div.1+2】洛谷 12 月月赛 V & FAOI Round 17：2026-2027 跨年赛",
@@ -236,7 +245,7 @@
   {
     "platform": "luogu",
     "id": 368685,
-    "name": "TBOI Round 4 & SHITPC 2026",
+    "name": "TBOI Round 4 & STPC 2026",
     "start": 1799539200,
     "end": 1799557200,
     "type": "luogu-其他",
