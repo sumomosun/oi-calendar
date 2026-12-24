@@ -10,24 +10,6 @@
   },
   {
     "platform": "luogu",
-    "id": 376318,
-    "name": "【咕值赛】想获得红名作为圣诞礼物吗？",
-    "start": 1798106400,
-    "end": 1798128000,
-    "type": "luogu-其他",
-    "link": "https://www.luogu.com.cn/contest/376318"
-  },
-  {
-    "platform": "cf",
-    "id": 2305,
-    "name": "Codeforces Round 1143 (Div. 3)",
-    "start": 1798122900,
-    "end": 1798131900,
-    "type": "cf-other",
-    "link": "https://codeforces.com/contest/2305"
-  },
-  {
-    "platform": "luogu",
     "id": 377095,
     "name": "Aboi Round 4 / 1225 欢乐赛！",
     "start": 1798189200,
