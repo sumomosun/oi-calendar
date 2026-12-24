@@ -271,6 +271,15 @@
   },
   {
     "platform": "luogu",
+    "id": 380324,
+    "name": "World Link Episode I: \"Solivault\"",
+    "start": 1800057600,
+    "end": 1800187200,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/380324"
+  },
+  {
+    "platform": "luogu",
     "id": 336953,
     "name": "『Cyrene OI』Round 1",
     "start": 1800165600,
