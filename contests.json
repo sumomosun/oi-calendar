@@ -9,15 +9,6 @@
     "link": "https://www.acgo.cn/contest/26486"
   },
   {
-    "platform": "cf",
-    "id": 2305,
-    "name": "Codeforces Round 1143 (Div. 3)",
-    "start": 1798123500,
-    "end": 1798132500,
-    "type": "cf-other",
-    "link": "https://codeforces.com/contest/2305"
-  },
-  {
     "platform": "luogu",
     "id": 377095,
     "name": "Aboi Round 4 / 1225 欢乐赛！",
