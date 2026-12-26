@@ -18,33 +18,6 @@
     "link": "https://www.luogu.com.cn/contest/377095"
   },
   {
-    "platform": "luogu",
-    "id": 378886,
-    "name": "2026 年中山大学程序设计竞赛（SYSUPC 2026）同步赛",
-    "start": 1798250400,
-    "end": 1798268400,
-    "type": "luogu-其他",
-    "link": "https://www.luogu.com.cn/contest/378886"
-  },
-  {
-    "platform": "luogu",
-    "id": 344674,
-    "name": "「MROI」Round 2",
-    "start": 1798264800,
-    "end": 1798279200,
-    "type": "luogu-其他",
-    "link": "https://www.luogu.com.cn/contest/344674"
-  },
-  {
-    "platform": "atcoder",
-    "id": "ahc076",
-    "name": "AtCoder Heuristic Contest 076",
-    "start": 1798264800,
-    "end": 1798279200,
-    "type": "atcoder-ahc",
-    "link": "https://atcoder.jp/contests/ahc076"
-  },
-  {
     "platform": "atcoder",
     "id": "abc490",
     "name": "AtCoder Goods Programming Contest (AtCoder Beginner Contest 490)",
@@ -169,6 +142,15 @@
     "end": 1798897200,
     "type": "atcoder-abc",
     "link": "https://atcoder.jp/contests/abc491"
+  },
+  {
+    "platform": "luogu",
+    "id": 381529,
+    "name": "lkrqwq's Birthday Round",
+    "start": 1798934400,
+    "end": 1798963200,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/381529"
   },
   {
     "platform": "luogu",
