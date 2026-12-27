@@ -10,15 +10,6 @@
   },
   {
     "platform": "luogu",
-    "id": 377095,
-    "name": "Aboi Round 4 / 1225 欢乐赛！",
-    "start": 1798189200,
-    "end": 1798351200,
-    "type": "luogu-其他",
-    "link": "https://www.luogu.com.cn/contest/377095"
-  },
-  {
-    "platform": "luogu",
     "id": 380424,
     "name": "【LGR-324-Div.2】洛谷 12 月月赛 IV & AOI Round 1",
     "start": 1798351200,
@@ -178,6 +169,15 @@
     "end": 1799492400,
     "type": "luogu-月赛",
     "link": "https://www.luogu.com.cn/contest/242442"
+  },
+  {
+    "platform": "atcoder",
+    "id": "ahc077",
+    "name": "AtCoder Heuristic Contest 077",
+    "start": 1799474400,
+    "end": 1799488800,
+    "type": "atcoder-ahc",
+    "link": "https://atcoder.jp/contests/ahc077"
   },
   {
     "platform": "atcoder",
