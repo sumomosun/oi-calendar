@@ -1,41 +1,5 @@
 [
   {
-    "platform": "acgo",
-    "id": 26486,
-    "name": "ACGO欢乐赛#89",
-    "start": 1798084800,
-    "end": 1798380000,
-    "type": "acgo-欢乐赛",
-    "link": "https://www.acgo.cn/contest/26486"
-  },
-  {
-    "platform": "luogu",
-    "id": 380424,
-    "name": "【LGR-324-Div.2】洛谷 12 月月赛 IV & AOI Round 1",
-    "start": 1798351200,
-    "end": 1798365600,
-    "type": "luogu-月赛",
-    "link": "https://www.luogu.com.cn/contest/380424"
-  },
-  {
-    "platform": "luogu",
-    "id": 150897,
-    "name": "【LGR-324-Div.1】洛谷 12 月月赛 IV & AOI Round 1",
-    "start": 1798351200,
-    "end": 1798365600,
-    "type": "luogu-月赛",
-    "link": "https://www.luogu.com.cn/contest/150897"
-  },
-  {
-    "platform": "atcoder",
-    "id": "agc081",
-    "name": "AtCoder Grand Contest 081",
-    "start": 1798372800,
-    "end": 1798383600,
-    "type": "atcoder-agc",
-    "link": "https://atcoder.jp/contests/agc081"
-  },
-  {
     "platform": "cf",
     "id": 2301,
     "name": "Good Bye 2026",
