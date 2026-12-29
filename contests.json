@@ -9,15 +9,6 @@
     "link": "https://codeforces.com/contest/2291"
   },
   {
-    "platform": "cf",
-    "id": 2301,
-    "name": "Good Bye 2026",
-    "start": 1798554900,
-    "end": 1798565700,
-    "type": "cf-other",
-    "link": "https://codeforces.com/contest/2301"
-  },
-  {
     "platform": "luogu",
     "id": 363450,
     "name": "Math×Girl³ Goodbye 2026!",
@@ -119,7 +110,7 @@
   {
     "platform": "cf",
     "id": 2307,
-    "name": "Codeforces Round (Div. 2)",
+    "name": "Codeforces Round 1145 (Div. 2)",
     "start": 1799332500,
     "end": 1799339700,
     "type": "cf-div2",
@@ -187,6 +178,15 @@
     "end": 1799661600,
     "type": "atcoder-other",
     "link": "https://atcoder.jp/contests/aalc002"
+  },
+  {
+    "platform": "cf",
+    "id": 2308,
+    "name": "Educational Codeforces Round 198 (Rated for Div. 2)",
+    "start": 1799764500,
+    "end": 1799771700,
+    "type": "cf-div2",
+    "link": "https://codeforces.com/contest/2308"
   },
   {
     "platform": "luogu",
