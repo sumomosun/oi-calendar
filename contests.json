@@ -19,15 +19,6 @@
   },
   {
     "platform": "luogu",
-    "id": 296481,
-    "name": "【LGR-328-Div.1+2】洛谷 12 月月赛 V & FAOI Round 17：2026-2027 跨年赛",
-    "start": 1798714800,
-    "end": 1798734600,
-    "type": "luogu-月赛",
-    "link": "https://www.luogu.com.cn/contest/296481"
-  },
-  {
-    "platform": "luogu",
     "id": 358657,
     "name": "ケロシ生誕祭 2027（KBPC2027）",
     "start": 1798761600,
@@ -83,7 +74,7 @@
   {
     "platform": "luogu",
     "id": 379130,
-    "name": "中国矿业大学(北京)第十一届程序设计公开赛重现赛",
+    "name": "中国矿业大学（北京）第十一届程序设计公开赛重现赛",
     "start": 1798952400,
     "end": 1798966800,
     "type": "luogu-其他",
@@ -153,6 +144,15 @@
     "link": "https://www.luogu.com.cn/contest/368685"
   },
   {
+    "platform": "luogu",
+    "id": 342948,
+    "name": "『LYROI』Round 2",
+    "start": 1799559000,
+    "end": 1799575200,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/342948"
+  },
+  {
     "platform": "atcoder",
     "id": "arc235",
     "name": "ALGO ARTIS Programming Contest 2027 January（AtCoder Regular Contest-- 235）",
@@ -187,6 +187,15 @@
     "end": 1800187200,
     "type": "luogu-其他",
     "link": "https://www.luogu.com.cn/contest/380324"
+  },
+  {
+    "platform": "luogu",
+    "id": 380213,
+    "name": "『ANIME』Round 3",
+    "start": 1800145800,
+    "end": 1800163800,
+    "type": "luogu-其他",
+    "link": "https://www.luogu.com.cn/contest/380213"
   },
   {
     "platform": "luogu",
