@@ -1,14 +1,5 @@
 [
   {
-    "platform": "cf",
-    "id": 2291,
-    "name": "ICPC 2026 Online Challenge 2 powered by Huawei",
-    "start": 1796727600,
-    "end": 1797937200,
-    "type": "cf-other",
-    "link": "https://codeforces.com/contest/2291"
-  },
-  {
     "platform": "luogu",
     "id": 363450,
     "name": "Math×Girl³ Goodbye 2026!",
